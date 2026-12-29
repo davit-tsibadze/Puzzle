@@ -32,8 +32,9 @@
     .board {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
       width: min(92vw, 480px);
-      aspect-ratio: 1 / 1;
+      height: min(92vw, 480px);
       border: 3px solid #3a3732;
       border-radius: 6px;
       overflow: hidden;
@@ -42,11 +43,7 @@
 
     .square {
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: clamp(1.6rem, 7vw, 2.8rem);
-      cursor: pointer;
+      overflow: hidden;
     }
 
     .light {
@@ -59,17 +56,12 @@
       color: #f0d9b5;
     }
 
-    .square.selected {
-      box-shadow: inset 0 0 0 3px #2563eb;
-    }
-
     .coord-rank {
       position: absolute;
       top: 3px;
       left: 4px;
       font-size: 0.65rem;
       font-weight: 700;
-      pointer-events: none;
     }
 
     .coord-file {
@@ -78,24 +70,12 @@
       right: 4px;
       font-size: 0.65rem;
       font-weight: 700;
-      pointer-events: none;
-    }
-
-    .piece {
-      color: #1f2937;
-      line-height: 1;
-    }
-
-    .hint {
-      font-size: 0.9rem;
-      color: #a3a3a3;
     }
   </style>
 </head>
 <body>
   <h1>Daily Puzzle</h1>
   <div class="board" id="board"></div>
-  <p class="hint">Click any square to place or remove a queen.</p>
 
   <script>
     const board = document.getElementById('board');
@@ -106,8 +86,6 @@
         const square = document.createElement('div');
         const isLight = (row + col) % 2 === 0;
         square.className = `square ${isLight ? 'light' : 'dark'}`;
-        square.dataset.row = row;
-        square.dataset.col = col;
 
         if (col === 0) {
           const rank = document.createElement('span');
@@ -122,18 +100,6 @@
           file.textContent = files[col];
           square.appendChild(file);
         }
-
-        square.addEventListener('click', () => {
-          const existing = square.querySelector('.piece');
-          if (existing) {
-            existing.remove();
-          } else {
-            const piece = document.createElement('span');
-            piece.className = 'piece';
-            piece.textContent = '♛';
-            square.appendChild(piece);
-          }
-        });
 
         board.appendChild(square);
       }
